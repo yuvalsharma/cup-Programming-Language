@@ -1,0 +1,675 @@
+# The Cup Programming Language — A Complete Guide
+
+> Version 1.0.0 · "A simple, readable programming language"
+
+---
+
+## Table of Contents
+
+1. Introduction
+2. Getting Started
+3. Lexical Structure
+4. Comments
+5. Variables and Constants
+6. Data Types
+7. Operators
+8. Control Flow
+9. Functions (`brew`)
+10. Mold (Records/Objects)
+11. Trays (Arrays) and Methods
+12. Text Methods
+13. Built-in Functions
+14. Input/Output
+15. String Interpolation
+16. Modules (`use`)
+17. Error Handling (`try`/`spill`)
+18. REPL
+19. Examples
+20. Language Reference Cheat Sheet
+
+---
+
+## 1. Introduction
+
+Cup is a small, readable, dynamically typed programming language. It is implemented in Go and runs on Windows, macOS and Linux. Cup is designed to be approachable: keywords are English words, blocks use braces, and the language has a tiny core with a handful of built-in types and methods.
+
+Cup files use the `.cup` extension. You run them with:
+
+```
+cup run file.cup
+cup file.cup          # shorthand
+cup check file.cup     # syntax check only
+cup                   # start the interactive REPL
+cup version
+cup help
+```
+
+CLI arguments are available inside a program via the `args()` builtin, which returns a tray of text values.
+
+---
+
+## 2. Getting Started
+
+### Hello World
+
+```cup
+fill name = sip("What is your name? ")
+
+when name.trim() == "" {
+    name = "world"
+} else {
+    name = name.trim()
+}
+
+pour "Hello, {name}! Welcome to Cup."
+```
+
+### Counting
+
+```cup
+drip "Counting: "
+from i = 1 to 3 {
+    drip "{i}... "
+}
+pour "ready!"
+```
+
+---
+
+## 3. Lexical Structure
+
+### Identifiers
+
+Identifiers start with a letter or underscore and may contain letters, digits, and underscores. Cup is case-sensitive.
+
+```cup
+fill my_var = 1
+fill _private = 2
+fill camelCase = 3
+```
+
+### Keywords (reserved)
+
+`fill lock pour drip sip yes no empty and or not when orwhen else repeat times from to step each in while stop skip mold brew serve try spill use`
+
+### Numbers
+
+Integers and decimals, plus scientific notation:
+
+```cup
+fill a = 42
+fill b = 3.14
+fill c = 1e5
+fill d = 2.5e-3
+```
+
+Numbers are stored as 64-bit floating point. Whole numbers display without a decimal point.
+
+### Strings
+
+Double or single quoted. Escape sequences: `\n \t \r \\ \" \' \{ \}`.
+
+```cup
+fill s = "hello\nworld"
+fill t = 'it\'s fine'
+```
+
+### Operators
+
+Arithmetic: `+ - * / % ^`
+Comparison: `== != < <= > >=`
+Assignment: `= += -= *= /=`
+Logical: `and or not` (words, not symbols)
+Unary: `+ - not`
+
+### Delimiters
+
+`, : . ( ) { } [ ] ;`
+
+Statements may be separated by newlines or semicolons.
+
+---
+
+## 4. Comments
+
+Single-line comments start with `~`:
+
+```cup
+~ this is a comment
+fill x = 5 ~ trailing comment
+```
+
+Multi-line comments use `~~~`:
+
+```cup
+~~~
+This is a
+multi-line comment.
+~~~
+```
+
+---
+
+## 5. Variables and Constants
+
+### `fill` — mutable variable
+
+```cup
+fill count = 0
+fill name: text = "Riya"
+count = count + 1
+```
+
+Optional type annotation `: type` after the name. If no value is given, the variable is initialized to `empty`.
+
+```cup
+fill x
+pour x   # empty
+```
+
+### `lock` — constant
+
+```cup
+lock PI = 3.14159
+lock ops = ["+", "-", "*"]
+```
+
+Constants must be initialized and cannot be reassigned or redefined.
+
+### Assignment
+
+```cup
+fill x = 10
+x = 20
+x += 5    # 25
+x -= 3    # 22
+x *= 2    # 44
+x /= 4    # 11
+```
+
+Compound assignment works on variables, tray elements, and mold fields:
+
+```cup
+tray[0] += 1
+person.age += 1
+```
+
+---
+
+## 6. Data Types
+
+| Type | Literal | Description |
+|------|---------|-------------|
+| `num` | `42`, `3.14` | 64-bit float |
+| `text` | `"hello"` | UTF-8 string |
+| `flag` | `yes`, `no` | boolean |
+| `empty` | `empty` | null / no value |
+| `tray` | `[1, 2, 3]` | dynamic array |
+| `mold` | `Person { ... }` | record/struct |
+| `brew` | functions | first-class functions |
+
+### Truthiness
+
+- `empty` → false
+- `no` → false
+- `num` 0 or NaN → false
+- `text` `""` → false
+- `tray` `[]` → false
+- everything else → true
+
+### Type checking
+
+```cup
+pour type(42)        # num
+pour type("hi")      # text
+```
+
+Built-in types: `num text flag empty tray brew mold` (and mold names).
+
+---
+
+## 7. Operators
+
+### Arithmetic
+
+```cup
+pour 2 + 3       # 5
+pour 10 - 4      # 6
+pour 3 * 4       # 12
+pour 10 / 3      # 3.333...
+pour 10 % 3      # 1
+pour 2 ^ 8       # 256
+```
+
+`^` is right-associative: `2 ^ 3 ^ 2` = `2 ^ (3 ^ 2)` = 512.
+
+Unary `-`/`+` wrap power: `-2 ^ 2` = `-(2 ^ 2)`.
+
+### String concatenation
+
+`+` works on two text values:
+
+```cup
+pour "hello" + " " + "world"
+```
+
+Mixing text and numbers requires `to_text()`.
+
+### Comparison
+
+```cup
+pour 5 == 5       # yes
+pour 5 != 3       # yes
+pour 3 < 5        # yes
+pour "abc" < "def"  # yes (lexicographic)
+```
+
+### Logical
+
+```cup
+pour yes and no   # no
+pour yes or no    # yes
+pour not yes      # no
+```
+
+`and`/`or` short-circuit and return `yes`/`no`.
+
+### Membership (via methods)
+
+```cup
+fill ops = ["+", "-"]
+pour ops.contains("+")   # yes
+```
+
+---
+
+## 8. Control Flow
+
+### `when` / `orwhen` / `else`
+
+```cup
+when score >= 90 {
+    pour "A"
+} orwhen score >= 80 {
+    pour "B"
+} else {
+    pour "C"
+}
+```
+
+### `repeat ... times`
+
+```cup
+repeat 5 times {
+    pour "hi"
+}
+```
+
+Count must be a non-negative whole number.
+
+### `from ... to ... [step ...]`
+
+```cup
+from i = 1 to 5 {
+    pour i
+}
+from i = 10 to 0 step -2 {
+    pour i
+}
+```
+
+### `each ... in ...`
+
+Iterate over a tray or text (characters):
+
+```cup
+each item in [1, 2, 3] {
+    pour item
+}
+each ch in "abc" {
+    pour ch
+}
+```
+
+### `while`
+
+```cup
+while yes {
+    ...
+}
+```
+
+### `stop` (break) and `skip` (continue)
+
+```cup
+from i = 1 to 10 {
+    when i == 5 { stop }
+    when i % 2 == 0 { skip }
+    pour i
+}
+```
+
+---
+
+## 9. Functions (`brew`)
+
+### Named function
+
+```cup
+brew add(a, b) {
+    serve a + b
+}
+
+pour add(2, 3)   # 5
+```
+
+### Type annotations and defaults
+
+```cup
+brew greet(name: text = "world") {
+    pour "Hello, {name}!"
+}
+
+brew divide(a: num, b: num): num {
+    when b == 0 {
+        serve empty
+    }
+    serve a / b
+}
+```
+
+### Anonymous functions (closures)
+
+```cup
+fill double = brew(x) { serve x * 2 }
+pour double(5)   # 10
+```
+
+### Recursion
+
+```cup
+brew factorial(n) {
+    when n <= 1 { serve 1 }
+    serve n * factorial(n - 1)
+}
+```
+
+Max call depth: 1000.
+
+### `serve` (return)
+
+`serve` with no value returns `empty`. `serve` inside a function exits it immediately.
+
+---
+
+## 10. Mold (Records/Objects)
+
+### Definition
+
+```cup
+mold Person {
+    name: text
+    age: num = 0
+
+    brew greet(self) {
+        pour "Hi, I'm {self.name}, {self.age} years old."
+    }
+}
+```
+
+Fields may have type annotations and default values. Methods are declared with `brew` inside the mold.
+
+### Instantiation
+
+```cup
+fill p = Person { name: "Riya", age: 25 }
+pour p.name
+p.age = 26
+p.greet()
+```
+
+Missing required fields (no default) raise an error at instantiation.
+
+### Field/method access
+
+```cup
+pour p.name          # field
+pour p.greet         # bound method (callable)
+```
+
+Methods receive `self` automatically if the first parameter is named `self`; otherwise `self` is still injected.
+
+---
+
+## 11. Trays (Arrays) and Methods
+
+### Literals and indexing
+
+```cup
+fill t = [1, 2, 3]
+pour t[0]          # 1
+pour t[-1]         # 3 (negative index)
+t[1] = 99
+```
+
+### Tray methods
+
+| Method | Description |
+|--------|-------------|
+| `.len()` | number of elements |
+| `.add(x)` | append element |
+| `.insert(idx, x)` | insert at index |
+| `.pop()` / `.pop(idx)` | remove and return |
+| `.remove(idx)` | remove at index, return value |
+| `.contains(x)` | yes/no |
+| `.join(sep)` | join into text |
+| `.slice(start, end?)` | sub-tray |
+| `.reverse()` | reverse in place |
+| `.sort()` | sort in place |
+
+Examples:
+
+```cup
+fill nums = [3, 1, 2]
+nums.sort()
+pour nums.join(", ")     # 1, 2, 3
+pour nums.slice(0, 2)    # [1, 2]
+nums.add(4)
+pour nums.pop()          # 4
+```
+
+---
+
+## 12. Text Methods
+
+| Method | Description |
+|--------|-------------|
+| `.len()` | rune count |
+| `.upper()` / `.lower()` | case conversion |
+| `.trim()` | trim whitespace |
+| `.split(sep)` | split into tray of text |
+| `.replace(old, new)` | replace all |
+| `.contains(sub)` | yes/no |
+| `.starts(prefix)` / `.ends(suffix)` | yes/no |
+| `.slice(start, end?)` | substring |
+
+Indexing a text returns a single-character text: `"abc"[1]` → `"b"`.
+
+```cup
+fill s = "  Hello, World!  "
+pour s.trim().lower()           # hello, world!
+pour "a,b,c".split(",")         # [a, b, c]
+pour "abc".slice(1, 3)          # bc
+```
+
+---
+
+## 13. Built-in Functions
+
+| Function | Description |
+|----------|-------------|
+| `to_num(x)` | convert to num |
+| `to_text(x)` | convert to text |
+| `to_flag(x)` | convert to flag |
+| `type(x)` | type name as text |
+| `len(x)` | length (text or tray) |
+| `range(start, end, step?)` | tray of numbers |
+| `args()` | CLI args tray |
+| `abs(n)` | absolute value |
+| `round(n, places?)` | round |
+| `floor(n)` / `ceil(n)` | floor/ceil |
+| `sqrt(n)` | square root |
+| `min(...)` / `max(...)` | min/max (also accept a tray) |
+| `rand()` | random 0..1 |
+| `read_file(path)` | read file as text |
+| `write_file(path, content)` | write file |
+| `append_file(path, content)` | append to file |
+
+```cup
+pour to_num("42") + 8          # 50
+pour range(1, 5)                 # [1, 2, 3, 4, 5]
+pour min(3, 7, 2)                # 2
+pour min([3, 7, 2])              # 2
+```
+
+---
+
+## 14. Input/Output
+
+### Output
+
+```cup
+pour "line with newline"
+drip "no newline"
+pour                    # blank line
+```
+
+`pour` prints with a trailing newline; `drip` prints without.
+
+### Input
+
+```cup
+fill name = sip("Enter name: ")
+fill raw = sip()   # no prompt
+```
+
+`sip` returns the line entered (without trailing newline).
+
+---
+
+## 15. String Interpolation
+
+Inside double-quoted strings, `{expr}` is evaluated and inserted:
+
+```cup
+fill x = 7
+pour "x is {x}, double is {x * 2}"
+```
+
+Escape literal braces with `\{` and `\}`. Backslash escapes work inside interpolated strings too.
+
+---
+
+## 16. Modules (`use`)
+
+```cup
+use "helpers.cup"
+```
+
+Loads another Cup file in the same environment (its top-level definitions become available). Circular imports are detected and raise an error. Files are loaded relative to the current script's directory. Already-loaded files are skipped.
+
+---
+
+## 17. Error Handling (`try`/`spill`)
+
+```cup
+try {
+    fill x = to_num("abc")
+} spill err {
+    pour "Failed: {err}"
+}
+```
+
+The optional error variable receives the short error message. Errors inside the try block are caught; control continues in the spill block. Uncaught errors propagate and terminate the program.
+
+---
+
+## 18. REPL
+
+Run `cup` with no arguments to enter the interactive REPL. Multi-line blocks are supported; the REPL tracks brace depth.
+
+---
+
+## 19. Examples
+
+### Recursion (05_recursion.cup)
+
+```cup
+brew fib(n) {
+    when n <= 1 { serve n }
+    serve fib(n - 1) + fib(n - 2)
+}
+from i = 0 to 10 {
+    pour "fib({i}) = {fib(i)}"
+}
+```
+
+### Contact Book (04_contact_book.cup)
+
+Uses molds, trays, methods, and file I/O to manage contacts.
+
+---
+
+## 20. Cheat Sheet
+
+```cup
+# Variables
+fill x = 10
+lock PI = 3.14
+x += 1
+
+# Output
+pour "hi"        # newline
+drip "no nl"     # no newline
+
+# Input
+fill n = sip("name: ")
+
+# Types
+num text flag empty tray brew mold
+
+# Control
+when c { } orwhen c { } else { }
+repeat n times { }
+from i = a to b step s { }
+each x in tray { }
+while c { }
+stop   # break
+skip   # continue
+
+# Functions
+brew f(a, b: num = 0): num { serve a + b }
+brew(x) { serve x }   # anonymous
+
+# Mold
+mold M { field: num = 0  brew m(self) { } }
+fill m = M { field: 5 }
+m.field = 6
+m.m()
+
+# Tray
+[1,2,3][0]   t.add(x)  t.pop()  t.len()  t.sort()
+
+# Text
+"hi".upper()  .trim()  .split(",")  .replace("a","b")
+
+# Modules
+use "file.cup"
+
+# Errors
+try { } spill err { }
+```
+
+---
+
+*End of book.*
