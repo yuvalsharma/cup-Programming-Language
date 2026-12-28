@@ -1,0 +1,81 @@
+CUP PROGRAMMING LANGUAGE — LICENSE & TERMS OF USE
+Copyright (c) 2026 Yuval Sharma. All rights reserved.
+Effective Date: December 29, 2026
+Official Profile: https://github.com/yuvalsharma
+
+This License covers the distributed binary and documentation releases of the
+Cup Programming Language ("Cup"), including:
+  - The Windows setup installer (CupSetup-1.0.0.exe and architecture variants)
+    and the Cup runtime binary (cup.exe) installed by it ("the Software").
+  - The Cup book and reference guides, including cup_complete_book.pdf and
+    cup_language_reference.pdf ("the Documentation").
+
+Source code for Cup is NOT included in this release and remains the exclusive
+intellectual property of Yuval Sharma.
+
+-------------------------------------------------------------------------------
+1. GRANT OF USE (FREEWARE)
+-------------------------------------------------------------------------------
+You are granted a free, non-exclusive, non-transferable, revocable license to:
+  - Download and install the Software on computers you own or control.
+  - Run the Software for personal, educational, or commercial programming use.
+  - Download, view, and keep personal copies of the Documentation for reading
+    and learning.
+  - Share direct links to the official release page so others can download
+    original copies themselves.
+
+-------------------------------------------------------------------------------
+2. PROGRAMS YOU WRITE IN CUP
+-------------------------------------------------------------------------------
+This License applies only to the Cup Software and Documentation — NOT to the
+programs you create. Any original .cup source files or projects you write
+using Cup belong entirely to you. You are free to use, share, or sell your
+own Cup programs without attribution or royalties.
+
+-------------------------------------------------------------------------------
+3. RESTRICTIONS
+-------------------------------------------------------------------------------
+Unless you receive prior written permission from Yuval Sharma, you may NOT:
+  - Sell, rent, lease, sublicense, or charge a fee for the Software or the
+    Documentation, or bundle them inside a paid product or course package.
+  - Re-upload, mirror, or redistribute modified or unmodified copies of the
+    installer, binary, or PDF Documentation on third-party sites or repositories.
+  - Modify, alter, edit, translate, adapt, or remove copyright notices from
+    the Software or the Documentation.
+  - Reverse-engineer, decompile, or disassemble the Software, except where
+    explicitly permitted by applicable law.
+  - Claim authorship of Cup, its installer, or the Documentation, or use the
+    "Cup Programming Language" name to imply endorsement of your products.
+
+-------------------------------------------------------------------------------
+4. TERMINATION
+-------------------------------------------------------------------------------
+Your rights under this License end automatically if you violate any term above.
+Upon termination, you must stop using and delete all copies of the Software
+and Documentation obtained under this License.
+
+-------------------------------------------------------------------------------
+5. NO WARRANTY ("AS IS")
+-------------------------------------------------------------------------------
+THE SOFTWARE AND DOCUMENTATION ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. YOU
+ASSUME ALL RISK FOR INSTALLING AND RUNNING THE SOFTWARE.
+
+-------------------------------------------------------------------------------
+6. LIMITATION OF LIABILITY
+-------------------------------------------------------------------------------
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL YUVAL
+SHARMA BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL,
+OR EXEMPLARY DAMAGES (INCLUDING LOSS OF DATA, FILES, PROFITS, OR INTERRUPTION
+OF USE) ARISING OUT OF OR IN CONNECTION WITH THE USE OF, OR INABILITY TO USE,
+THE SOFTWARE OR THE DOCUMENTATION, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
+DAMAGES.
+
+-------------------------------------------------------------------------------
+7. PERMISSIONS & UPDATES
+-------------------------------------------------------------------------------
+Updated versions of Cup or the Documentation may include updated license terms.
+Requests for commercial licensing, bulk redistribution, or classroom/publishing
+permission must be submitted to Yuval Sharma through the official repository or
+distribution channel listed above.
